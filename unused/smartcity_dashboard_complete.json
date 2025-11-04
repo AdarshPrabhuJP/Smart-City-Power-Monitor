@@ -1,0 +1,126 @@
+{
+  "version": "8.11.0",
+  "objects": [
+    {
+      "id": "smartcity-data-view",
+      "type": "index-pattern",
+      "attributes": {
+        "title": "smartcity_power_metrics*",
+        "timeFieldName": "@timestamp",
+        "fields": "[{\"name\":\"@timestamp\",\"type\":\"date\",\"searchable\":true,\"aggregatable\":true},{\"name\":\"city\",\"type\":\"string\",\"searchable\":true,\"aggregatable\":true},{\"name\":\"metric_name\",\"type\":\"string\",\"searchable\":true,\"aggregatable\":true},{\"name\":\"value\",\"type\":\"number\",\"searchable\":true,\"aggregatable\":true},{\"name\":\"data_source\",\"type\":\"string\",\"searchable\":true,\"aggregatable\":true}]"
+      }
+    },
+    {
+      "id": "temperature-line-chart",
+      "type": "visualization",
+      "attributes": {
+        "title": "Real-Time Temperature by City",
+        "visState": "{\"title\":\"Real-Time Temperature by City\",\"type\":\"line\",\"params\":{\"grid\":{\"categoryLines\":false,\"style\":{\"color\":\"#eee\"}},\"categoryAxes\":[{\"id\":\"CategoryAxis-1\",\"type\":\"category\",\"position\":\"bottom\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\"},\"labels\":{\"show\":true,\"truncate\":100},\"title\":{}}],\"valueAxes\":[{\"id\":\"ValueAxis-1\",\"name\":\"LeftAxis-1\",\"type\":\"value\",\"position\":\"left\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\",\"mode\":\"normal\"},\"labels\":{\"show\":true,\"rotate\":0,\"filter\":false,\"truncate\":100},\"title\":{\"text\":\"Temperature (°C)\"}}],\"seriesParams\":[{\"show\":true,\"type\":\"line\",\"mode\":\"normal\",\"data\":{\"label\":\"Average value\",\"id\":\"1\"},\"valueAxis\":\"ValueAxis-1\",\"drawLinesBetweenPoints\":true,\"showCircles\":true}],\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"times\":[],\"addTimeMarker\":false},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"avg\",\"schema\":\"metric\",\"params\":{\"field\":\"value\"}},{\"id\":\"2\",\"enabled\":true,\"type\":\"date_histogram\",\"schema\":\"segment\",\"params\":{\"field\":\"@timestamp\",\"interval\":\"auto\",\"customInterval\":\"2h\",\"min_doc_count\":1,\"extended_bounds\":{}}},{\"id\":\"3\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"group\",\"params\":{\"field\":\"city\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"smartcity-data-view\",\"query\":{\"match\":{\"metric_name\":\"temperature_celsius\"}},\"filter\":[]}"
+        }
+      }
+    },
+    {
+      "id": "power-consumption-area",
+      "type": "visualization",
+      "attributes": {
+        "title": "Weather-Based Power Consumption",
+        "visState": "{\"title\":\"Weather-Based Power Consumption\",\"type\":\"area\",\"params\":{\"grid\":{\"categoryLines\":false,\"style\":{\"color\":\"#eee\"}},\"categoryAxes\":[{\"id\":\"CategoryAxis-1\",\"type\":\"category\",\"position\":\"bottom\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\"},\"labels\":{\"show\":true,\"truncate\":100},\"title\":{}}],\"valueAxes\":[{\"id\":\"ValueAxis-1\",\"name\":\"LeftAxis-1\",\"type\":\"value\",\"position\":\"left\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\",\"mode\":\"normal\"},\"labels\":{\"show\":true,\"rotate\":0,\"filter\":false,\"truncate\":100},\"title\":{\"text\":\"Power (kW)\"}}],\"seriesParams\":[{\"show\":true,\"type\":\"area\",\"mode\":\"stacked\",\"data\":{\"label\":\"Average value\",\"id\":\"1\"},\"valueAxis\":\"ValueAxis-1\",\"drawLinesBetweenPoints\":true,\"showCircles\":true}],\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"times\":[],\"addTimeMarker\":false},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"avg\",\"schema\":\"metric\",\"params\":{\"field\":\"value\"}},{\"id\":\"2\",\"enabled\":true,\"type\":\"date_histogram\",\"schema\":\"segment\",\"params\":{\"field\":\"@timestamp\",\"interval\":\"auto\",\"customInterval\":\"2h\",\"min_doc_count\":1,\"extended_bounds\":{}}},{\"id\":\"3\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"group\",\"params\":{\"field\":\"city\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"smartcity-data-view\",\"query\":{\"match\":{\"metric_name\":\"weather_based_power_kw\"}},\"filter\":[]}"
+        }
+      }
+    },
+    {
+      "id": "carbon-intensity-gauge",
+      "type": "visualization",
+      "attributes": {
+        "title": "Carbon Intensity Monitor",
+        "visState": "{\"title\":\"Carbon Intensity Monitor\",\"type\":\"gauge\",\"params\":{\"addTooltip\":true,\"addLegend\":true,\"isDisplayWarning\":false,\"type\":\"gauge\",\"gauge\":{\"alignment\":\"automatic\",\"extendRange\":true,\"percentageMode\":false,\"gaugeType\":\"Arc\",\"gaugeStyle\":\"Full\",\"backStyle\":\"Full\",\"orientation\":\"vertical\",\"colorSchema\":\"Green to Red\",\"gaugeColorMode\":\"Labels\",\"colorsRange\":[{\"from\":0,\"to\":150},{\"from\":150,\"to\":300},{\"from\":300,\"to\":500}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":false,\"color\":\"#333\"},\"type\":\"meter\",\"style\":{\"bgFill\":\"#eee\",\"bgColor\":false,\"labelColor\":false,\"subText\":\"\",\"fontSize\":60}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"max\",\"schema\":\"metric\",\"params\":{\"field\":\"value\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"smartcity-data-view\",\"query\":{\"bool\":{\"should\":[{\"match\":{\"metric_name\":\"carbon_intensity_gco2_kwh\"}},{\"match\":{\"metric_name\":\"regional_carbon_intensity\"}}]}},\"filter\":[]}"
+        }
+      }
+    },
+    {
+      "id": "city-power-bars",
+      "type": "visualization",
+      "attributes": {
+        "title": "Current Power by City",
+        "visState": "{\"title\":\"Current Power by City\",\"type\":\"horizontal_bar\",\"params\":{\"grid\":{\"categoryLines\":false,\"style\":{\"color\":\"#eee\"}},\"categoryAxes\":[{\"id\":\"CategoryAxis-1\",\"type\":\"category\",\"position\":\"left\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\"},\"labels\":{\"show\":true,\"truncate\":100},\"title\":{}}],\"valueAxes\":[{\"id\":\"ValueAxis-1\",\"name\":\"BottomAxis-1\",\"type\":\"value\",\"position\":\"bottom\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\",\"mode\":\"normal\"},\"labels\":{\"show\":true,\"rotate\":0,\"filter\":false,\"truncate\":100},\"title\":{\"text\":\"Power (kW)\"}}],\"seriesParams\":[{\"show\":true,\"type\":\"histogram\",\"mode\":\"stacked\",\"data\":{\"label\":\"Average value\",\"id\":\"1\"},\"valueAxis\":\"ValueAxis-1\",\"drawLinesBetweenPoints\":true,\"showCircles\":true}],\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"times\":[],\"addTimeMarker\":false},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"avg\",\"schema\":\"metric\",\"params\":{\"field\":\"value\"}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"city\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"smartcity-data-view\",\"query\":{\"match\":{\"metric_name\":\"weather_based_power_kw\"}},\"filter\":[]}"
+        }
+      }
+    },
+    {
+      "id": "data-table-live",
+      "type": "visualization",
+      "attributes": {
+        "title": "Live Data Feed",
+        "visState": "{\"title\":\"Live Data Feed\",\"type\":\"table\",\"params\":{\"perPage\":10,\"showPartialRows\":false,\"showMeticsAtAllLevels\":false,\"sort\":{\"columnIndex\":null,\"direction\":null},\"showTotal\":false,\"totalFunc\":\"sum\"},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"max\",\"schema\":\"metric\",\"params\":{\"field\":\"value\"}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"city\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}},{\"id\":\"3\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"metric_name\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}},{\"id\":\"4\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"data_source\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"smartcity-data-view\",\"query\":{\"match_all\":{}},\"filter\":[]}"
+        }
+      }
+    },
+    {
+      "id": "smartcity-main-dashboard",
+      "type": "dashboard",
+      "attributes": {
+        "title": "🌍 Smart City Power & Weather Monitor",
+        "hits": 0,
+        "description": "Real-time monitoring of power consumption based on live weather data from Indian cities",
+        "panelsJSON": "[{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":0,\"w\":24,\"h\":15,\"i\":\"temp-chart\"},\"panelIndex\":\"temp-chart\",\"embeddableConfig\":{\"title\":\"🌡️ Live Temperature Trends\"},\"panelRefName\":\"panel_temp_chart\"},{\"version\":\"8.11.0\",\"gridData\":{\"x\":24,\"y\":0,\"w\":24,\"h\":15,\"i\":\"power-area\"},\"panelIndex\":\"power-area\",\"embeddableConfig\":{\"title\":\"⚡ Weather-Based Power Consumption\"},\"panelRefName\":\"panel_power_area\"},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":15,\"w\":16,\"h\":15,\"i\":\"carbon-gauge\"},\"panelIndex\":\"carbon-gauge\",\"embeddableConfig\":{\"title\":\"🏭 Carbon Intensity\"},\"panelRefName\":\"panel_carbon_gauge\"},{\"version\":\"8.11.0\",\"gridData\":{\"x\":16,\"y\":15,\"w\":32,\"h\":15,\"i\":\"city-bars\"},\"panelIndex\":\"city-bars\",\"embeddableConfig\":{\"title\":\"🏙️ Current Power by City\"},\"panelRefName\":\"panel_city_bars\"},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":30,\"w\":48,\"h\":15,\"i\":\"data-table\"},\"panelIndex\":\"data-table\",\"embeddableConfig\":{\"title\":\"📊 Live Data Stream\"},\"panelRefName\":\"panel_data_table\"}]",
+        "timeRestore": false,
+        "timeTo": "now",
+        "timeFrom": "now-30m",
+        "refreshInterval": {
+          "pause": false,
+          "value": 10000
+        },
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[]}"
+        }
+      },
+      "references": [
+        {
+          "name": "panel_temp_chart",
+          "type": "visualization",
+          "id": "temperature-line-chart"
+        },
+        {
+          "name": "panel_power_area",
+          "type": "visualization",
+          "id": "power-consumption-area"
+        },
+        {
+          "name": "panel_carbon_gauge",
+          "type": "visualization",
+          "id": "carbon-intensity-gauge"
+        },
+        {
+          "name": "panel_city_bars",
+          "type": "visualization",
+          "id": "city-power-bars"
+        },
+        {
+          "name": "panel_data_table",
+          "type": "visualization",
+          "id": "data-table-live"
+        }
+      ]
+    }
+  ]
+}
