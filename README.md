@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart City Power Usage & Outage Monitor
 
 A comprehensive monitoring system for smart city power infrastructure using Prometheus, ELK Stack, and Docker.
@@ -113,3 +114,7 @@ docker-compose down
 ```
 
 To stop the Python data generator, press `Ctrl+C` in the terminal.
+=======
+# Smart-City-Power-Monitor
+Real-time Smart City Power Usage &amp; Outage Monitor using Prometheus, ELK Stack, and Docker
+>>>>>>> 2e69e9c8485a12be29cffa5977fe996db198e41e
